@@ -1,0 +1,78 @@
+backend:
+name: git-gateway
+branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+- name: "site"
+label: "Podatki strani"
+files:
+- file: "data/site.json"
+label: "Glavni podatki"
+name: "site"
+format: "json"
+fields:
+- { label: "Ime ekipe", name: "teamName", widget: "string" }
+
+- label: "Rezultat v živo"
+name: "live"
+widget: "object"
+fields:
+- { label: "Naša ekipa", name: "homeName", widget: "string" }
+- { label: "Nasprotnik", name: "awayName", widget: "string" }
+- { label: "Home", name: "homeScore", widget: "number", value_type: "int" }
+- { label: "Away", name: "awayScore", widget: "number", value_type: "int" }
+- { label: "Status", name: "status", widget: "string" }
+
+- label: "Zimska liga - lestvica"
+name: "winterLeague"
+widget: "list"
+fields:
+- { label: "Pozicija", name: "pos", widget: "number", value_type: "int" }
+- { label: "Ekipa", name: "team", widget: "string" }
+- { label: "Točke", name: "pts", widget: "number", value_type: "int" }
+- { label: "Tekme", name: "matches", widget: "number", value_type: "int", required: false }
+
+- label: "Zimska liga - discipline"
+name: "disciplines"
+widget: "object"
+fields:
+- label: "Dvojka"
+name: "dvojka"
+widget: "list"
+fields:
+- { label: "Pozicija", name: "pos", widget: "number", value_type: "int" }
+- { label: "Ekipa", name: "team", widget: "string" }
+- { label: "Točke", name: "pts", widget: "number", value_type: "int" }
+- label: "Trojka"
+name: "trojka"
+widget: "list"
+fields:
+- { label: "Pozicija", name: "pos", widget: "number", value_type: "int" }
+- { label: "Ekipa", name: "team", widget: "string" }
+- { label: "Točke", name: "pts", widget: "number", value_type: "int" }
+- label: "Posamezno"
+name: "posamezno"
+widget: "list"
+fields:
+- { label: "Pozicija", name: "pos", widget: "number", value_type: "int" }
+- { label: "Ekipa", name: "team", widget: "string" }
+- { label: "Točke", name: "pts", widget: "number", value_type: "int" }
+
+- label: "Igralci - lestvica"
+name: "playersRank"
+widget: "list"
+fields:
+- { label: "Pozicija", name: "pos", widget: "number", value_type: "int" }
+- { label: "Igralec", name: "name", widget: "string" }
+- { label: "Točke", name: "pts", widget: "number", value_type: "int" }
+
+- label: "Kontakt"
+name: "contact"
+widget: "object"
+fields:
+- { label: "E-pošta", name: "email", widget: "string" }
+- { label: "Telefon", name: "phone", widget: "string" }
+- { label: "Naslov", name: "address", widget: "string" }

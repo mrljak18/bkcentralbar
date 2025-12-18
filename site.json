@@ -1,0 +1,29 @@
+{
+"teamName": "Balinarska ekipa (ime naknadno)",
+"live": {
+"homeName": "Naša ekipa",
+"awayName": "Nasprotnik",
+"homeScore": 0,
+"awayScore": 0,
+"status": "V teku"
+},
+"winterLeague": [
+{ "pos": 1, "team": "BK Primer", "pts": 18, "matches": 10 },
+{ "pos": 2, "team": "Naša ekipa", "pts": 16, "matches": 10 }
+],
+"disciplines": {
+"dvojka": [{ "pos": 1, "team": "Naša ekipa", "pts": 5 }],
+"trojka": [{ "pos": 1, "team": "BK Primer", "pts": 6 }],
+"posamezno": [{ "pos": 1, "team": "BK Drugi", "pts": 5 }]
+},
+"playersRank": [
+{ "pos": 1, "name": "Boštjan", "pts": 28 },
+{ "pos": 3, "name": "Tončič", "pts": 22 },
+{ "pos": 68, "name": "Rok", "pts": 3 }
+],
+"contact": {
+"email": "kontakt@primer.si",
+"phone": "+386 ...",
+"address": "TBD"
+}
+}

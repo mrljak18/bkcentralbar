@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Balinarska ekipa</title>
+
+<style>
+:root{
+--bg:#0e1116;
+--bg2:#141924;
+
+--card:#ffffff;
+--card2:#f3f5f7;
+--text:#0f172a;
+--muted:#475569;
+
+--accent:#1fa7b8;
+--accent2:#4dd3e2;
+
+--border:#e2e8f0;
+--radius:18px;
+--shadow:0 18px 42px rgba(0,0,0,.45);
+--max:1200px;
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+background:linear-gradient(180deg,var(--bg),var(--bg2));
+color:#fff;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+opacity:.18;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+mix-blend-mode:overlay;
+}
+
+header, main, footer { position:relative; z-index:1; }
+
+.wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
+header{padding:24px 0 14px;}
+
+.top{
+display:flex;
+align-items:flex-start;
+justify-content:space-between;
+gap:18px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+min-width:260px;
+}
+
+.logo{
+width:54px;height:54px;
+border-radius:16px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+box-shadow:var(--shadow);
+border:1px solid rgba(255,255,255,.18);
+overflow:hidden;
+flex:0 0 auto;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.logo img{width:100%; height:100%; object-fit:cover; display:none;}
+
+.brand h1{margin:0; font-size:20px; letter-spacing:.2px;}
+.brand p{margin:4px 0 0; color:rgba(255,255,255,.78); font-size:12px;}
+
+nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:4px;
+}
+
+.tab{
+appearance:none;
+border:1px solid rgba(255,255,255,.26);
+background:transparent;
+color:#fff;
+padding:10px 14px;
+border-radius:999px;
+cursor:pointer;
+font-weight:900;
+letter-spacing:.2px;
+transition:.15s ease;
+}
+.tab:hover{ transform:translateY(-1px); }
+.tab[aria-selected="true"]{
+background:#fff;
+color:#000;
+border-color:#fff;
+}
+
+.sponsor{
+display:flex;
+align-items:center;
+gap:10px;
+min-width:230px;
+justify-content:flex-end;
+padding-top:6px;
+}
+.sponsorTag{
+font-weight:950;
+font-size:11px;
+letter-spacing:.7px;
+text-transform:uppercase;
+color:rgba(255,255,255,.75);
+white-space:nowrap;
+}
+.sponsorBox{
+width:160px;height:44px;
+border-radius:14px;
+border:1px solid rgba(255,255,255,.18);
+background:rgba(255,255,255,.06);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+.sponsorBox img{max-width:100%; max-height:100%; object-fit:contain; display:none;}
+.sponsorFallback{color:rgba(255,255,255,.8); font-weight:950; font-size:12px;}
+
+.countdown{
+min-width:280px;
+text-align:right;
+padding-top:6px;
+}
+.countdown .label{
+font-weight:950;
+letter-spacing:.7px;
+text-transform:uppercase;
+font-size:12px;
+color:rgba(255,255,255,.85);
+}
+.timer{
+margin-top:10px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+align-items:stretch;
+}
+.tbox{padding:10px; border-left:2px dashed var(--accent);}
+.tbox:first-child{border-left:none;}
+.tbox .num{font-size:28px; font-weight:1000; line-height:1;}
+.tbox .unit{font-size:12px; color:var(--accent2); font-weight:950; margin-top:6px;}
+
+main{padding:10px 0 44px;}
+
+.hero{
+margin-top:10px;
+border-radius:26px;
+overflow:hidden;
+background:
+linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.78)),
+url("https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80")
+center/cover;
+box-shadow:var(--shadow);
+border:1px solid rgba(255,255,255,.14);
+}
+.heroInner{
+padding:56px 42px;
+max-width:820px;
+}
+.hero h2{
+margin:0;
+font-size:48px;
+letter-spacing:.2px;
+}
+.hero p{
+margin:14px 0 22px;
+color:rgba(255,255,255,.85);
+font-weight:650;
+}
+.actions{display:flex; gap:12px; flex-wrap:wrap;}
+.btn{
+border:none;
+cursor:pointer;
+font-weight:950;
+padding:12px 16px;
+border-radius:14px;
+background:#fff;
+color:#000;
+}
+.btn.primary{
+background:var(--accent);
+color:#000;
+}
+
+.grid{
+margin-top:18px;
+display:grid;
+grid-template-columns:1.35fr .65fr;
+gap:18px;
+align-items:start;
+}
+
+.card{
+background:var(--card);
+color:var(--text);
+border-radius:var(--radius);
+padding:18px;
+box-shadow:var(--shadow);
+border:1px solid rgba(255,255,255,.0);
+}
+.card.soft{ background:var(--card2); }
+.card h3{margin:0 0 10px; font-size:18px;}
+.muted{color:var(--muted);}
+.cardRow{display:grid; gap:12px;}
+
+.live{
+border:2px solid rgba(31,167,184,.35);
+background:linear-gradient(180deg, #ffffff 0%, #f7fbfc 100%);
+}
+.scoreboard{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:14px;
+margin-top:10px;
+}
+.team{
+display:flex;
+align-items:center;
+gap:10px;
+min-width:0;
+}
+.badge{
+width:40px;height:40px;border-radius:14px;
+background:rgba(31,167,184,.16);
+border:1px solid rgba(31,167,184,.28);
+flex:0 0 auto;
+}
+.tname{font-weight:1000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.tmeta{font-size:12px; color:var(--muted); margin-top:2px;}
+.score{
+font-size:46px;
+font-weight:1000;
+color:#0369a1;
+letter-spacing:.4px;
+}
+
+.members{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:12px;
+margin-top:10px;
+}
+.member{
+background:var(--card2);
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
+min-height:140px;
+display:flex;
+flex-direction:column;
+}
+.member .photo{
+height:110px;
+background:linear-gradient(135deg, rgba(31,167,184,.18), rgba(77,211,226,.18));
+border-bottom:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:center;
+color:rgba(15,23,42,.55);
+font-weight:950;
+letter-spacing:.4px;
+}
+.member .info{padding:10px 12px;}
+.member .info .name{font-weight:1000;}
+.member .info .role{font-size:12px; color:var(--muted); margin-top:2px; font-weight:850;}
+
+.mapWrap{
+border-radius:16px;
+overflow:hidden;
+border:1px solid var(--border);
+margin-top:10px;
+}
+iframe{width:100%; border:0; display:block;}
+
+.gprev{
+margin-top:10px;
+display:grid;
+grid-template-columns:repeat(4, 1fr);
+gap:10px;
+}
+.thumb{
+border-radius:14px;
+overflow:hidden;
+border:1px solid var(--border);
+background:var(--card2);
+aspect-ratio:4/3;
+cursor:pointer;
+}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+
+/* Tables */
+.tableWrap{overflow:auto; margin-top:10px;}
+table{width:100%; border-collapse:separate; border-spacing:0 10px; min-width:520px;}
+thead th{
+text-align:left;
+font-size:12px;
+color:var(--muted);
+font-weight:950;
+letter-spacing:.3px;
+padding:0 10px;
+white-space:nowrap;
+}
+tbody td{
+padding:10px 10px;
+font-weight:950;
+white-space:nowrap;
+vertical-align:middle;
+}
+tbody tr{
+background:var(--card2);
+border:1px solid var(--border);
+border-radius:14px;
+overflow:hidden;
+}
+
+.pillBtn{
+padding:10px 12px;
+border-radius:14px;
+background:#fff;
+border:1px solid var(--border);
+font-weight:950;
+cursor:pointer;
+}
+.pillBtn.primary{
+background:var(--accent);
+border-color:rgba(0,0,0,.0);
+}
+
+/* Admin */
+.adminBar{
+display:flex;
+gap:10px;
+align-items:center;
+flex-wrap:wrap;
+margin-top:10px;
+}
+.input{
+padding:10px 12px;
+border-radius:14px;
+border:1px solid var(--border);
+background:#fff;
+font-weight:900;
+min-width:220px;
+}
+.hint{
+font-size:12px;
+color:var(--muted);
+font-weight:850;
+}
+.editCell input{
+width:100%;
+padding:8px 10px;
+border-radius:12px;
+border:1px solid #cbd5e1;
+font-weight:900;
+background:#fff;
+}
+
+/* Zimska liga layout */
+.zlGrid{
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:18px;
+align-items:start;
+margin-top:14px;
+}
+.segTabs{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:8px;
+}
+.seg{
+padding:10px 12px;
+border-radius:999px;
+border:1px solid var(--border);
+background:#fff;
+font-weight:950;
+cursor:pointer;
+}
+.seg[aria-selected="true"]{
+background:var(--card2);
+border-color:#cbd5e1;
+}
+
+footer{padding:18px 0 28px;}
+.foot{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:14px;
+border-top:1px solid rgba(255,255,255,.14);
+padding-top:14px;
+color:rgba(255,255,255,.75);
+font-weight:900;
+font-size:12px;
+}
+.brusteam{font-size:20px; font-weight:1000; color:#fff; letter-spacing:.2px;}
+.powered{letter-spacing:.8px; text-transform:uppercase; font-size:11px; opacity:.9; margin-right:8px;}
+
+.tabpage[hidden]{display:none !important;}
+
+@media (max-width: 1000px){
+.top{flex-direction:column; align-items:stretch;}
+.countdown{text-align:left; min-width:auto;}
+.sponsor{justify-content:flex-start; min-width:auto;}
+nav{justify-content:flex-start;}
+.grid{grid-template-columns:1fr;}
+.zlGrid{grid-template-columns:1fr;}
+.hero h2{font-size:40px;}
+.members{grid-template-columns:repeat(2,1fr);}
+.gprev{grid-template-columns:repeat(2,1fr);}
+table{min-width:0;}
+}
+@media (max-width: 520px){
+.heroInner{padding:40px 20px;}
+.hero h2{font-size:34px;}
+.score{font-size:38px;}
+.members{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap top">
+<div class="brand">
+<div class="logo" aria-label="Logo">
+<img id="logoImg" alt="Logo ekipe">
+</div>
+<div>
+<h1 id="teamName">Balinarska ekipa (ime naknadno)</h1>
+<p>Delovna verzija • Domov • Tekmovanja • Zimska liga • Člani • Galerija</p>
+</div>
+</div>
+
+<nav aria-label="Meni">
+<button class="tab" data-tab="domov" aria-selected="true">Domov</button>
+<button class="tab" data-tab="tekmovanja" aria-selected="false">Tekmovanja</button>
+<button class="tab" data-tab="zimska" aria-selected="false">Zimska liga</button>
+<button class="tab" data-tab="clani" aria-selected="false">Člani</button>
+<button class="tab" data-tab="galerija" aria-selected="false">Galerija</button>
+</nav>
+
+<section class="sponsor" aria-label="Sponzor">
+<div class="sponsorTag">Sponzor</div>
+<div class="sponsorBox">
+<img id="sponsorImg" alt="Logo sponzorja">
+<span class="sponsorFallback" id="sponsorFallback">LOGO</span>
+</div>
+</section>
+
+<section class="countdown" aria-label="Odštevalnik">
+<div class="label">Naslednja tekma</div>
+<div class="timer">
+<div class="tbox"><div class="num" id="d">–</div><div class="unit">dni</div></div>
+<div class="tbox"><div class="num" id="h">–</div><div class="unit">ur</div></div>
+<div class="tbox"><div class="num" id="m">–</div><div class="unit">min</div></div>
+<div class="tbox"><div class="num" id="s">–</div><div class="unit">sek</div></div>
+</div>
+</section>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- DOMOV -->
+<section id="tab-domov" class="tabpage">
+<div class="hero">
+<div class="heroInner">
+<h2 id="heroTitle">Balinarska ekipa</h2>
+<p id="heroSubtitle">Tekmujemo s srcem, povezani kot ekipa, močni v vsaki igri.</p>
+<div class="actions">
+<button class="btn primary" id="ctaNext">Naslednja tekma</button>
+<button class="btn" id="ctaGallery">Galerija</button>
+</div>
+</div>
+</div>
+
+<div class="grid">
+<!-- Left -->
+<div class="cardRow">
+
+<div class="card live">
+<h3>Rezultat v živo</h3>
+<div class="scoreboard" aria-label="Live score">
+<div class="team">
+<div class="badge"></div>
+<div>
+<div class="tname" id="liveHomeName">Naša ekipa</div>
+<div class="tmeta" id="liveStatus">V teku</div>
+</div>
+</div>
+
+<div class="score" id="liveScore">0 : 0</div>
+
+<div class="team" style="justify-content:flex-end; text-align:right;">
+<div>
+<div class="tname" id="liveAwayName">Nasprotnik</div>
+<div class="tmeta" id="liveMeta">—</div>
+</div>
+<div class="badge" style="background:rgba(15,23,42,.06); border-color:rgba(15,23,42,.10)"></div>
+</div>
+</div>
+<div class="muted" style="font-size:12px; margin-top:10px;">
+Demo v živo (LocalStorage). Admin: <b>?admin=1</b> (PIN: <b>1234</b>)
+</div>
+</div>
+
+<div class="card soft">
+<h3>O nas</h3>
+<div class="muted" id="aboutText">
+Smo balinarska ekipa z dolgoletno tradicijo in ekipnim duhom. Tukaj kasneje dodamo 2–4 stavke o ekipi, ciljih in tekmovanjih.
+</div>
+</div>
+
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
+<h3 style="margin:0;">Člani (utrinek)</h3>
+<button class="pillBtn" id="goMembers">Vsi člani</button>
+</div>
+<div class="members" id="membersPreview"></div>
+<div class="muted" style="font-size:12px; margin-top:10px;">Kasneje dodamo prave slike igralcev.</div>
+</div>
+
+<div class="card">
+<h3>Lokacija</h3>
+<div class="muted" id="locationLine">—</div>
+<div class="mapWrap">
+<iframe id="mapFrame" height="280" loading="lazy" title="Zemljevid"></iframe>
+</div>
+</div>
+
+</div>
+
+<!-- Right -->
+<aside class="cardRow">
+
+<!-- TOP 5 Zimske lige -->
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
+<h3 style="margin:0;">Zimska liga – Top 5</h3>
+<button class="pillBtn" id="goZimska">Poglej vse</button>
+</div>
+
+<div class="tableWrap">
+<table>
+<thead>
+<tr>
+<th style="width:44px;">#</th>
+<th>Ekipa</th>
+<th style="width:80px; text-align:right;">Točke</th>
+</tr>
+</thead>
+<tbody id="zlTop5Body"></tbody>
+</table>
+</div>
+<div class="muted" style="font-size:12px;">Top 5 se bere iz glavne lestvice v zavihku Zimska liga.</div>
+</div>
+
+<div class="card soft">
+<h3>Kontakt</h3>
+<div style="display:grid; gap:10px; margin-top:12px; font-weight:900;">
+<div style="display:flex; justify-content:space-between; gap:10px;">
+<span class="muted">E-pošta</span><span id="contactEmail">—</span>
+</div>
+<div style="display:flex; justify-content:space-between; gap:10px;">
+<span class="muted">Telefon</span><span id="contactPhone">—</span>
+</div>
+<div style="display:flex; justify-content:space-between; gap:10px;">
+<span class="muted">Naslov</span><span id="contactAddr" style="text-align:right;">—</span>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
+<h3 style="margin:0;">Galerija (utrinki)</h3>
+<button class="pillBtn" id="goGallery">Odpri galerijo</button>
+</div>
+
+<div class="gprev" id="galleryPreview"></div>
+<div class="muted" style="font-size:12px; margin-top:10px;">Klik na sliko odpre galerijo (placeholder slike).</div>
+</div>
+
+</aside>
+</div>
+</section>
+
+<!-- TEKMOVANJA (placeholder) -->
+<section id="tab-tekmovanja" class="tabpage" hidden>
+<div class="card">
+<h3>Tekmovanja</h3>
+<div class="muted">Tukaj bo seznam vseh tekem, turnirjev in lig (naslednji korak).</div>
+</div>
+</section>
+
+<!-- ZIMSKA LIGA (REAL) -->
+<section id="tab-zimska" class="tabpage" hidden>
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
+<div>
+<h3 style="margin:0;">Zimska liga</h3>
+<div class="muted" style="margin-top:6px;">Lestvica lige • discipline • igralci (urejanje v admin načinu)</div>
+</div>
+<div class="adminBar">
+<button class="pillBtn" id="adminBtn">Admin prijava</button>
+<span class="hint" id="adminHint">Za urejanje dodaj <b>?admin=1</b></span>
+</div>
+</div>
+
+<div id="adminPanel" class="card soft" style="margin-top:14px; display:none;">
+<h3>Admin način</h3>
+<div class="muted" style="font-size:12px;">
+Urejaj vrednosti v tabelah (polja se pokažejo). Nato klikni <b>Shrani spremembe</b>.
+</div>
+<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+<button class="pillBtn primary" id="saveZL">Shrani spremembe</button>
+<button class="pillBtn" id="resetZL">Ponastavi demo podatke</button>
+</div>
+</div>
+
+<div class="zlGrid">
+<div>
+<div class="card soft">
+<h3>Lestvica lige</h3>
+<div class="tableWrap">
+<table>
+<thead>
+<tr>
+<th style="width:44px;">#</th>
+<th>Ekipa</th>
+<th style="width:90px; text-align:right;">Točke</th>
+<th style="width:90px; text-align:right;">Tekme</th>
+</tr>
+</thead>
+<tbody id="zlLeagueBody"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card" style="margin-top:14px;">
+<h3>Discipline</h3>
+<div class="segTabs" role="tablist" aria-label="Discipline">
+<button class="seg" data-disc="dvojka" aria-selected="true">Dvojka</button>
+<button class="seg" data-disc="trojka" aria-selected="false">Trojka</button>
+<button class="seg" data-disc="posamezno" aria-selected="false">Posamezno</button>
+</div>
+
+<div class="tableWrap">
+<table>
+<thead>
+<tr>
+<th style="width:44px;">#</th>
+<th>Ekipa</th>
+<th style="width:90px; text-align:right;">Točke</th>
+</tr>
+</thead>
+<tbody id="zlDiscBody"></tbody>
+</table>
+</div>
+<div class="muted" style="font-size:12px;">Vsaka disciplina ima svojo lestvico.</div>
+</div>
+</div>
+
+<aside>
+<div class="card">
+<h3>Lestvica igralcev</h3>
+<div class="tableWrap">
+<table>
+<thead>
+<tr>
+<th style="width:44px;">#</th>
+<th>Igralec</th>
+<th style="width:90px; text-align:right;">Točke</th>
+</tr>
+</thead>
+<tbody id="zlPlayersBody"></tbody>
+</table>
+</div>
+<div class="muted" style="font-size:12px;">Primer: Boštjan 1., Tončič 3., Rok 68.</div>
+</div>
+</aside>
+</div>
+
+</div>
+</section>
+
+<!-- ČLANI (placeholder) -->
+<section id="tab-clani" class="tabpage" hidden>
+<div class="card">
+<h3>Člani</h3>
+<div class="muted">Tukaj bodo kartice vseh članov (naslednji korak).</div>
+</div>
+</section>
+
+<!-- GALERIJA (placeholder) -->
+<section id="tab-galerija" class="tabpage" hidden>
+<div class="card">
+<h3>Galerija</h3>
+<div class="muted">Tukaj bo galerija vseh slik (naslednji korak).</div>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>© <span id="year"></span> <span id="teamNameFoot">Balinarska ekipa</span></div>
+<div><span class="powered">powered by</span> <span class="brusteam" id="poweredBy">brusteam</span></div>
+</div>
+</footer>
+
+<script>
+// ===== CONFIG (default/demo) =====
+const CONFIG = {
+teamName: "Balinarska ekipa (ime naknadno)",
+heroTitle: "Balinarska ekipa",
+heroSubtitle: "Tekmujemo s srcem, povezani kot ekipa, močni v vsaki igri.",
+nextMatch: { dateTimeLocal: "2026-01-15T18:00:00" },
+
+logoUrl: "", // npr. "/assets/zajcek.png"
+sponsorUrl: "", // npr. "/assets/sponsor.png"
+
+poweredBy: { text: "brusteam" },
+
+contact: { email: "kontakt@primer.si", phone: "+386 ...", address: "TBD" },
+
+location: { label: "Balinarsko igrišče (TBD)", address: "TBD", lat: 46.056946, lon: 14.505751 },
+
+membersPreview: [
+{ name: "Igralec 1", role: "Kril(o)" },
+{ name: "Igralec 2", role: "Branilec" },
+{ name: "Igralec 3", role: "Kril(o)" }
+],
+
+galleryPreview: [
+"https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1518606371-0cde1f6f97e3?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1520975693415-35d5e6a2df52?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1520975738265-29010c191d90?auto=format&fit=crop&w=800&q=80"
+],
+
+adminPin: "1234",
+
+// Default zimska liga data (se lahko prepiše z LocalStorage)
+zimskaLiga: {
+league: [
+{ pos: 1, team: "BK Primer", pts: 18, matches: 10 },
+{ pos: 2, team: "Naša ekipa", pts: 16, matches: 10 },
+{ pos: 3, team: "BK Drugi", pts: 14, matches: 10 },
+{ pos: 4, team: "BK Tretji", pts: 12, matches: 10 },
+{ pos: 5, team: "BK Četrti", pts: 11, matches: 10 },
+{ pos: 6, team: "BK Peti", pts: 9, matches: 10 },
+{ pos: 7, team: "BK Šesti", pts: 7, matches: 10 }
+],
+disciplines: {
+dvojka: [
+{ pos: 1, team: "BK Primer", pts: 6 },
+{ pos: 2, team: "Naša ekipa", pts: 5 },
+{ pos: 3, team: "BK Drugi", pts: 4 }
+],
+trojka: [
+{ pos: 1, team: "Naša ekipa", pts: 7 },
+{ pos: 2, team: "BK Primer", pts: 6 },
+{ pos: 3, team: "BK Tretji", pts: 4 }
+],
+posamezno: [
+{ pos: 1, team: "BK Drugi", pts: 5 },
+{ pos: 2, team: "BK Primer", pts: 4 },
+{ pos: 3, team: "Naša ekipa", pts: 4 }
+]
+},
+players: [
+{ pos: 1, name: "Boštjan", pts: 28 },
+{ pos: 3, name: "Tončič", pts: 22 },
+{ pos: 68, name: "Rok", pts: 3 }
+]
+}
+};
+
+// ===== Helpers =====
+const qs = (s, el=document) => el.querySelector(s);
+const qsa = (s, el=document) => Array.from(el.querySelectorAll(s));
+const pad = n => String(n).padStart(2,'0');
+
+// ===== Header text =====
+qs('#teamName').textContent = CONFIG.teamName;
+qs('#teamNameFoot').textContent = CONFIG.teamName;
+qs('#heroTitle').textContent = CONFIG.heroTitle;
+qs('#heroSubtitle').textContent = CONFIG.heroSubtitle;
+qs('#poweredBy').textContent = (CONFIG.poweredBy?.text || 'brusteam');
+qs('#year').textContent = String(new Date().getFullYear());
+
+// Logo / sponsor
+const logoImg = qs('#logoImg');
+if((CONFIG.logoUrl||'').trim()){
+logoImg.src = CONFIG.logoUrl.trim();
+logoImg.style.display = 'block';
+}
+const sponsorImg = qs('#sponsorImg');
+const sponsorFallback = qs('#sponsorFallback');
+if((CONFIG.sponsorUrl||'').trim()){
+sponsorImg.src = CONFIG.sponsorUrl.trim();
+sponsorImg.style.display = 'block';
+sponsorFallback.style.display = 'none';
+}
+
+// Contact
+qs('#contactEmail').textContent = CONFIG.contact.email;
+qs('#contactPhone').textContent = CONFIG.contact.phone;
+qs('#contactAddr').textContent = CONFIG.contact.address;
+
+// Location map
+qs('#locationLine').textContent = `${CONFIG.location.label} • ${CONFIG.location.address}`;
+const { lat, lon } = CONFIG.location;
+const bbox = `${lon-0.01},${lat-0.006},${lon+0.01},${lat+0.006}`;
+qs('#mapFrame').src =
+`https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${lat}%2C${lon}`;
+
+// Members preview
+const mp = qs('#membersPreview');
+mp.innerHTML = '';
+CONFIG.membersPreview.forEach(m => {
+const el = document.createElement('div');
+el.className = 'member';
+el.innerHTML = `
+<div class="photo">FOTO</div>
+<div class="info">
+<div class="name">${m.name}</div>
+<div class="role">${m.role}</div>
+</div>`;
+mp.appendChild(el);
+});
+
+// Gallery preview
+const gp = qs('#galleryPreview');
+gp.innerHTML = '';
+CONFIG.galleryPreview.slice(0,4).forEach((src, i) => {
+const t = document.createElement('div');
+t.className = 'thumb';
+t.innerHTML = `<img alt="Utrinek ${i+1}" src="${src}">`;
+t.addEventListener('click', () => openTab('galerija'));
+gp.appendChild(t);
+});
+
+// ===== Tabs =====
+const tabs = qsa('.tab[data-tab]');
+const pages = {
+domov: qs('#tab-domov'),
+tekmovanja: qs('#tab-tekmovanja'),
+zimska: qs('#tab-zimska'),
+clani: qs('#tab-clani'),
+galerija: qs('#tab-galerija')
+};
+
+function openTab(key){
+tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === key)));
+Object.entries(pages).forEach(([k, el]) => el.hidden = (k !== key));
+history.replaceState(null, '', '#'+key);
+window.scrollTo({ top: 0, behavior:'smooth' });
+if(key === 'zimska') renderZL(); // refresh when opening
+if(key === 'domov') renderTop5FromLeague();
+}
+window.openTab = openTab;
+tabs.forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
+const initial = (location.hash || '#domov').replace('#','');
+openTab(pages[initial] ? initial : 'domov');
+
+// CTA
+qs('#ctaGallery').addEventListener('click', () => openTab('galerija'));
+qs('#ctaNext').addEventListener('click', () => {
+window.scrollTo({ top: qs('.live').getBoundingClientRect().top + window.scrollY - 20, behavior:'smooth' });
+});
+qs('#goMembers').addEventListener('click', () => openTab('clani'));
+qs('#goGallery').addEventListener('click', () => openTab('galerija'));
+qs('#goZimska').addEventListener('click', () => openTab('zimska'));
+
+// ===== Countdown =====
+const nextDate = new Date(CONFIG.nextMatch.dateTimeLocal);
+const elD = qs('#d'), elH = qs('#h'), elM = qs('#m'), elS = qs('#s');
+function tick(){
+const now = new Date();
+let diff = nextDate - now;
+if(diff < 0) diff = 0;
+const sec = Math.floor(diff/1000);
+const d = Math.floor(sec / (3600*24));
+const h = Math.floor((sec % (3600*24)) / 3600);
+const m = Math.floor((sec % 3600) / 60);
+const s = sec % 60;
+elD.textContent = String(d);
+elH.textContent = pad(h);
+elM.textContent = pad(m);
+elS.textContent = pad(s);
+}
+tick(); setInterval(tick, 1000);
+
+// ===== Live score (demo LocalStorage) =====
+const LIVE_KEY = 'bk_live_score_v1';
+const defaultLive = { homeName:'Naša ekipa', awayName:'Nasprotnik', homeScore:0, awayScore:0, status:'V teku' };
+const loadLive = () => {
+try{ return JSON.parse(localStorage.getItem(LIVE_KEY)) || {...defaultLive}; }
+catch(e){ return {...defaultLive}; }
+};
+const saveLive = (obj) => localStorage.setItem(LIVE_KEY, JSON.stringify(obj));
+function renderLive(l){
+qs('#liveHomeName').textContent = l.homeName;
+qs('#liveAwayName').textContent = l.awayName;
+qs('#liveStatus').textContent = l.status || 'V teku';
+qs('#liveMeta').textContent = '—';
+qs('#liveScore').textContent = `${l.homeScore} : ${l.awayScore}`;
+}
+let live = loadLive();
+renderLive(live);
+setInterval(() => {
+const fresh = loadLive();
+if(JSON.stringify(fresh) !== JSON.stringify(live)){
+live = fresh; renderLive(live);
+}
+}, 800);
+if(new URLSearchParams(location.search).get('admin') === '1'){
+window.saveLive = (v) => saveLive({...defaultLive, ...v});
+}
+
+// ===== Zimska liga storage =====
+const ZL_KEY = 'bk_zimska_liga_v1';
+function loadZL(){
+try{
+const raw = localStorage.getItem(ZL_KEY);
+return raw ? JSON.parse(raw) : structuredClone(CONFIG.zimskaLiga);
+}catch(e){
+return structuredClone(CONFIG.zimskaLiga);
+}
+}
+function saveZL(data){
+localStorage.setItem(ZL_KEY, JSON.stringify(data));
+}
+
+// ===== Admin mode =====
+const adminQuery = new URLSearchParams(location.search).get('admin') === '1';
+let isAdmin = false;
+
+const adminBtn = qs('#adminBtn');
+const adminHint = qs('#adminHint');
+const adminPanel = qs('#adminPanel');
+
+if(adminQuery){
+adminHint.textContent = "Admin način je omogočen. Prijavi se za urejanje.";
+} else {
+adminBtn.style.display = 'none';
+}
+
+adminBtn.addEventListener('click', () => {
+const pin = prompt("Vpiši admin PIN:");
+if(pin === CONFIG.adminPin){
+isAdmin = true;
+adminPanel.style.display = 'block';
+adminBtn.textContent = "Admin: prijavljen";
+adminBtn.disabled = true;
+renderZL(); // rerender in editable mode
+} else {
+alert("Napačen PIN.");
+}
+});
+
+qs('#saveZL').addEventListener('click', () => {
+// Collect from inputs and save
+const data = currentZLFromInputs();
+saveZL(data);
+renderTop5FromLeague();
+alert("Shranjeno v brskalnik (LocalStorage).");
+});
+
+qs('#resetZL').addEventListener('click', () => {
+if(confirm("Ponastavim na demo podatke?")){
+saveZL(structuredClone(CONFIG.zimskaLiga));
+renderZL();
+renderTop5FromLeague();
+}
+});
+
+// ===== Render Top5 on Domov from league table =====
+function renderTop5FromLeague(){
+const zl = loadZL();
+const body = qs('#zlTop5Body');
+body.innerHTML = '';
+const rows = (zl.league || []).slice().sort((a,b)=>Number(a.pos)-Number(b.pos)).slice(0,5);
+rows.forEach(r => {
+const tr = document.createElement('tr');
+tr.innerHTML = `
+<td style="padding:10px 10px; font-weight:1000;">${escapeHtml(r.pos)}</td>
+<td style="padding:10px 10px; font-weight:1000;">${escapeHtml(r.team)}</td>
+<td style="padding:10px 10px; font-weight:1000; text-align:right;">${escapeHtml(r.pts)}</td>`;
+body.appendChild(tr);
+});
+}
+renderTop5FromLeague();
+
+// ===== Zimska liga render =====
+let currentDisc = 'dvojka';
+
+const segs = qsa('.seg[data-disc]');
+segs.forEach(b => b.addEventListener('click', () => {
+currentDisc = b.dataset.disc;
+segs.forEach(x => x.setAttribute('aria-selected', String(x===b)));
+renderZL(); // rerender disc table
+}));
+
+function renderZL(){
+const zl = loadZL();
+
+// League table
+const leagueBody = qs('#zlLeagueBody');
+leagueBody.innerHTML = '';
+(zl.league || []).slice()
+.sort((a,b)=>Number(a.pos)-Number(b.pos))
+.forEach((r, idx) => {
+const tr = document.createElement('tr');
+if(isAdmin){
+tr.innerHTML = `
+<td class="editCell"><input data-scope="league" data-i="${idx}" data-k="pos" value="${safeVal(r.pos)}"></td>
+<td class="editCell"><input data-scope="league" data-i="${idx}" data-k="team" value="${safeVal(r.team)}"></td>
+<td class="editCell" style="text-align:right;"><input data-scope="league" data-i="${idx}" data-k="pts" value="${safeVal(r.pts)}"></td>
+<td class="editCell" style="text-align:right;"><input data-scope="league" data-i="${idx}" data-k="matches" value="${safeVal(r.matches)}"></td>`;
+} else {
+tr.innerHTML = `
+<td>${escapeHtml(r.pos)}</td>
+<td>${escapeHtml(r.team)}</td>
+<td style="text-align:right;">${escapeHtml(r.pts)}</td>
+<td style="text-align:right;">${escapeHtml(r.matches ?? "")}</td>`;
+}
+leagueBody.appendChild(tr);
+});
+
+// Discipline table
+const discBody = qs('#zlDiscBody');
+discBody.innerHTML = '';
+const discRows = (zl.disciplines?.[currentDisc] || []).slice().sort((a,b)=>Number(a.pos)-Number(b.pos));
+discRows.forEach((r, idx) => {
+const tr = document.createElement('tr');
+if(isAdmin){
+tr.innerHTML = `
+<td class="editCell"><input data-scope="disc:${currentDisc}" data-i="${idx}" data-k="pos" value="${safeVal(r.pos)}"></td>
+<td class="editCell"><input data-scope="disc:${currentDisc}" data-i="${idx}" data-k="team" value="${safeVal(r.team)}"></td>
+<td class="editCell" style="text-align:right;"><input data-scope="disc:${currentDisc}" data-i="${idx}" data-k="pts" value="${safeVal(r.pts)}"></td>`;
+} else {
+tr.innerHTML = `
+<td>${escapeHtml(r.pos)}</td>
+<td>${escapeHtml(r.team)}</td>
+<td style="text-align:right;">${escapeHtml(r.pts)}</td>`;
+}
+discBody.appendChild(tr);
+});
+
+// Players
+const plBody = qs('#zlPlayersBody');
+plBody.innerHTML = '';
+(zl.players || []).slice().sort((a,b)=>Number(a.pos)-Number(b.pos))
+.forEach((r, idx) => {
+const tr = document.createElement('tr');
+if(isAdmin){
+tr.innerHTML = `
+<td class="editCell"><input data-scope="players" data-i="${idx}" data-k="pos" value="${safeVal(r.pos)}"></td>
+<td class="editCell"><input data-scope="players" data-i="${idx}" data-k="name" value="${safeVal(r.name)}"></td>
+<td class="editCell" style="text-align:right;"><input data-scope="players" data-i="${idx}" data-k="pts" value="${safeVal(r.pts)}"></td>`;
+} else {
+tr.innerHTML = `
+<td>${escapeHtml(r.pos)}</td>
+<td>${escapeHtml(r.name)}</td>
+<td style="text-align:right;">${escapeHtml(r.pts)}</td>`;
+}
+plBody.appendChild(tr);
+});
+
+// Keep segment selected state
+segs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.disc === currentDisc)));
+}
+
+// Build data from inputs (only for admin save)
+function currentZLFromInputs(){
+const zl = loadZL();
+
+// league
+const leagueInputs = qsa('input[data-scope="league"]');
+const league = groupInputs(leagueInputs);
+zl.league = league.map(row => ({
+pos: toNumOrText(row.pos),
+team: String(row.team ?? ''),
+pts: toNumOrText(row.pts),
+matches: toNumOrText(row.matches)
+}));
+
+// players
+const pInputs = qsa('input[data-scope="players"]');
+const players = groupInputs(pInputs);
+zl.players = players.map(row => ({
+pos: toNumOrText(row.pos),
+name: String(row.name ?? ''),
+pts: toNumOrText(row.pts)
+}));
+
+// disciplines
+zl.disciplines = zl.disciplines || { dvojka:[], trojka:[], posamezno:[] };
+['dvojka','trojka','posamezno'].forEach(d => {
+const dInputs = qsa(`input[data-scope="disc:${d}"]`);
+const dRows = groupInputs(dInputs);
+zl.disciplines[d] = dRows.map(row => ({
+pos: toNumOrText(row.pos),
+team: String(row.team ?? ''),
+pts: toNumOrText(row.pts)
+}));
+});
+
+// Clean empty rows (optional)
+zl.league = zl.league.filter(r => String(r.team).trim() !== '');
+zl.players = zl.players.filter(r => String(r.name).trim() !== '');
+['dvojka','trojka','posamezno'].forEach(d => {
+zl.disciplines[d] = zl.disciplines[d].filter(r => String(r.team).trim() !== '');
+});
+
+return zl;
+}
+
+function groupInputs(inputs){
+const rows = [];
+inputs.forEach(inp => {
+const i = Number(inp.dataset.i);
+const k = inp.dataset.k;
+rows[i] = rows[i] || {};
+rows[i][k] = inp.value;
+});
+return rows.filter(Boolean);
+}
+
+function toNumOrText(v){
+const s = String(v ?? '').trim();
+if(s === '') return '';
+const n = Number(s);
+return Number.isFinite(n) && String(n) === s ? n : s;
+}
+
+function safeVal(v){
+return String(v ?? '').replaceAll('"','&quot;');
+}
+function escapeHtml(v){
+return String(v ?? '')
+.replaceAll('&','&amp;')
+.replaceAll('<','&lt;')
+.replaceAll('>','&gt;')
+.replaceAll('"','&quot;')
+.replaceAll("'","&#039;");
+}
+
+// Initial render for ZL if user lands there
+// (openTab already calls renderZL when opening zimska)
+</script>
+</body>
+</html>
